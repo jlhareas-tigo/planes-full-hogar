@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planes Tigo Hogar + TV + Móvil</title>
+  <style>
+    :root {
+      --tigo-blue: #00377b;
+      --tigo-blue-dark: #002352;
+      --tigo-cyan: #00a8e8;
+      --whatsapp-green: #25d366;
+      --whatsapp-green-dark: #1ebe5d;
+      --bg-light: #f4f7fb;
+      --text-dark: #1c2430;
+      --text-muted: #5c677d;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --badge-bg: #e6f4ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--tigo-blue) 0%, var(--tigo-blue-dark) 100%);
+      color: #ffffff;
+      padding: 3rem 1.25rem 4.5rem;
+      text-align: center;
+    }
+
+    header .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.3px;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    header p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: -2.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 28px rgba(0, 35, 82, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(0, 35, 82, 0.12);
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--tigo-blue);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--tigo-cyan);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .plan-header {
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .speed-pill {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--tigo-blue);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .plan-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--tigo-blue);
+      margin-bottom: 0.85rem;
+    }
+
+    .price {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .price span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 1.75rem;
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.96rem;
+      color: var(--text-dark);
+    }
+
+    .check {
+      color: var(--whatsapp-green-dark);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 100%;
+      text-decoration: none;
+      background-color: var(--whatsapp-green);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-green-dark);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 0 1.25rem 2.5rem;
+    }
+
+    .floating-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background-color: var(--whatsapp-green);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.15rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 100;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.04);
+      background-color: var(--whatsapp-green-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="tag">Nicaragua • Hogar + TV + Móvil</div>
+    <h1>Elige tu Plan Tigo Hogar</h1>
+    <p>Internet de alta velocidad, televisión con decenas de canales, plan móvil incluido y plataformas de streaming en tus opciones de 300 Mbps.</p>
+  </header>
+
+  <main class="container">
+    <section class="plans-grid">
+
+      <!-- Plan 1: 200 Mbps -->
+      <article class="plan-card">
+        <div>
+          <div class="plan-header">
+            <span class="speed-pill">Hasta 200 Mbps</span>
+            <h2 class="plan-title">PLAN TIGO HOGAR 200 MBPS + TV + PLAN MOVIL GRATIS</h2>
+            <div class="price">C$ 1,210 <span>/mes</span></div>
+          </div>
+          <ul class="features">
+            <li><span class="check">✓</span><span><strong>Precio incluye IVA</strong></span></li>
+            <li><span class="check">✓</span><span><strong>Internet:</strong> Hasta 200 Mbps</span></li>
+            <li><span class="check">✓</span><span><strong>TV:</strong> 175 canales (84 SD + 41 HD + 50 Música)</span></li>
+            <li><span class="check">✓</span><span><strong>Móvil:</strong> 15GB Internet FULL</span></li>
+            <li><span class="check">✓</span><span>Apps sin consumir tus gigas.</span></li>
+          </ul>
+        </div>
+        <a
+          class="btn-whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://wa.me/50575105224?text=Hola%2C%20me%20interesa%20contratar%20el%20PLAN%20TIGO%20HOGAR%20200%20MBPS%20%2B%20TV%20%2B%20PLAN%20MOVIL%20GRATIS%20(C%24%201%2C210%2Fmes)."
+        >
+          Solicitar por WhatsApp
+        </a>
+      </article>
+
+      <!-- Plan 2: 300 Mbps + HBO Max -->
+      <article class="plan-card featured">
+        <div class="popular-badge">Más popular</div>
+        <div>
+          <div class="plan-header">
+            <span class="speed-pill">Hasta 300 Mbps</span>
+            <h2 class="plan-title">PLAN TIGO HOGAR 300 MBPS + TV + PLAN MOVIL GRATIS + HBO MAX</h2>
+            <div class="price">C$ 1,280 <span>/mes</span></div>
+          </div>
+          <ul class="features">
+            <li><span class="check">✓</span><span><strong>Precio incluye IVA</strong></span></li>
+            <li><span class="check">✓</span><span><strong>Internet:</strong> Hasta 300 Mbps</span></li>
+            <li><span class="check">✓</span><span><strong>TV:</strong> 174 canales (83 SD + 41 HD + 50 Música)</span></li>
+            <li><span class="check">✓</span><span><strong>Móvil:</strong> 15GB Internet FULL</span></li>
+            <li><span class="check">✓</span><span>Apps sin consumir tus GBs</span></li>
+            <li><span class="check">✓</span><span><strong>HBO Max Incluido</strong></span></li>
+          </ul>
+        </div>
+        <a
+          class="btn-whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://wa.me/50575105224?text=Hola%2C%20me%20interesa%20contratar%20el%20PLAN%20TIGO%20HOGAR%20300%20MBPS%20%2B%20TV%20%2B%20PLAN%20MOVIL%20GRATIS%20%2B%20HBO%20MAX%20(C%24%201%2C280%2Fmes)."
+        >
+          Solicitar por WhatsApp
+        </a>
+      </article>
+
+      <!-- Plan 3: 300 Mbps + Disney -->
+      <article class="plan-card">
+        <div>
+          <div class="plan-header">
+            <span class="speed-pill">Hasta 300 Mbps</span>
+            <h2 class="plan-title">PLAN TIGO HOGAR 300 MBPS + TV + PLAN MOVIL GRATIS + DISNEY</h2>
+            <div class="price">C$ 1,390 <span>/mes</span></div>
+          </div>
+          <ul class="features">
+            <li><span class="check">✓</span><span><strong>Precio incluye IVA</strong></span></li>
+            <li><span class="check">✓</span><span><strong>Internet:</strong> Hasta 300 Mbps</span></li>
+            <li><span class="check">✓</span><span><strong>TV:</strong> 174 canales (83 SD + 41 HD + 50 Música)</span></li>
+            <li><span class="check">✓</span><span><strong>Móvil:</strong> 15GB Internet FULL</span></li>
+            <li><span class="check">✓</span><span>Apps sin consumir tus GBs</span></li>
+            <li><span class="check">✓</span><span><strong>Disney Plan Estándar incluido</strong></span></li>
+          </ul>
+        </div>
+        <a
+          class="btn-whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://wa.me/50575105224?text=Hola%2C%20me%20interesa%20contratar%20el%20PLAN%20TIGO%20HOGAR%20300%20MBPS%20%2B%20TV%20%2B%20PLAN%20MOVIL%20GRATIS%20%2B%20DISNEY%20(C%24%201%2C390%2Fmes)."
+        >
+          Solicitar por WhatsApp
+        </a>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    Atención directa por WhatsApp al <strong>+505 7510 5224</strong>. Precios mensuales en córdobas con IVA incluido.
+  </footer>
+
+  <a
+    class="floating-wa"
+    target="_blank"
+    rel="noopener noreferrer"
+    href="https://wa.me/50575105224?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20planes%20Tigo%20Hogar."
+  >
+    WhatsApp +505 75105224
+  </a>
+
+</body>
+</html>
